@@ -16,4 +16,5 @@ Hospital Management System using Git and GitHub.
 - Ubuntu Linux
 
 ## Hospital Contact
-Hospital Contact: 9876543210
+Developer 1 Contact: 9876543210
+Developer 2 Contact: 9123456780
