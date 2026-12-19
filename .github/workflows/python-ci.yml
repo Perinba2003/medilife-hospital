@@ -36,3 +36,5 @@ jobs:
 
       - name: CI Pipeline Success
         run: echo "Medilife Hospital CI Pipeline Successful!"
+      - name: Run Unit Tests
+        run: python -m unittest discover -s tests -v
