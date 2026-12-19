@@ -1,0 +1,40 @@
+name: Medilife Hospital CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  python-testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Validate Python Files
+        run: |
+          python -m py_compile patient/patient.py
+          python -m py_compile billing/billing.py
+          python -m py_compile appointment/appointment.py
+          python -m py_compile admin/admin.py
+          python -m py_compile hospital.py
+
+      - name: CI Pipeline Success
+        run: echo "Medilife Hospital CI Pipeline Successful!"
+      - name: Run Unit Tests
+        run: python -m unittest discover -s tests -v
