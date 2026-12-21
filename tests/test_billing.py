@@ -1,6 +1,6 @@
 import unittest
-from billing.billing import Billing
 from unittest.mock import patch
+from billing.billing import Billing
 
 
 class TestBilling(unittest.TestCase):
@@ -23,6 +23,11 @@ class TestBilling(unittest.TestCase):
     @patch("builtins.print")
     def test_calculate_bill(self, mock_print):
         self.bill.calculate_bill()
+
+        mock_print.assert_any_call("Patient ID:", 101)
+        mock_print.assert_any_call("Consultation Fee:", 500)
+        mock_print.assert_any_call("Medicine Fee:", 800)
+        mock_print.assert_any_call("Room Fee:", 1000)
         mock_print.assert_any_call("Total Bill:", 2300)
 
 

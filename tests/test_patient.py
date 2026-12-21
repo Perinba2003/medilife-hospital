@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from patient.patient import Patient
 
 
@@ -18,6 +19,15 @@ class TestPatient(unittest.TestCase):
 
     def test_patient_disease(self):
         self.assertEqual(self.patient.disease, "Fever")
+
+    @patch("builtins.print")
+    def test_display_details(self, mock_print):
+        self.patient.display_details()
+
+        mock_print.assert_any_call("Patient ID:", 101)
+        mock_print.assert_any_call("Name:", "Arun")
+        mock_print.assert_any_call("Age:", 25)
+        mock_print.assert_any_call("Disease:", "Fever")
 
 
 if __name__ == "__main__":

@@ -3,3 +3,13 @@ __pycache__/
 .env
 venv/
 .vscode/
+__pycache__/
+*.pyc
+.env
+venv/
+.vscode/
+
+# Code Coverage
+.coverage
+.coverage.*
+htmlcov/

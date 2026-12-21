@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from appointment.appointment import Appointment
 
 
@@ -24,6 +25,16 @@ class TestAppointment(unittest.TestCase):
     def test_appointment_date(self):
         self.assertEqual(self.appointment.date, "20-12-2026")
 
+    @patch("builtins.print")
+    def test_display_appointment(self, mock_print):
+        self.appointment.display_appointment()
+
+        mock_print.assert_any_call("Appointment ID:", 501)
+        mock_print.assert_any_call("Patient Name:", "Arun")
+        mock_print.assert_any_call("Doctor Name:", "Dr. Kumar")
+        mock_print.assert_any_call("Appointment Date:", "20-12-2026")
+
 
 if __name__ == "__main__":
     unittest.main()
+
