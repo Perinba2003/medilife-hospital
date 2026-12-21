@@ -23,8 +23,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Coverage
-        run: python -m pip install coverage
+      - name: Install Dependencies
+        run: |
+          python -m pip install coverage pylint==4.2.1
 
       - name: Check Python Version
         run: python --version
@@ -45,6 +46,10 @@ jobs:
 
       - name: Generate HTML Coverage
         run: coverage html --omit="tests/*"
+
+      - name: Run Pylint Code Quality Check
+        run: |
+          pylint patient/patient.py admin/admin.py appointment/appointment.py billing/billing.py hospital.py --fail-under=10
 
       - name: CI Pipeline Success
         run: echo "Medilife Hospital CI Pipeline Successful!"
