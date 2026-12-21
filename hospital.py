@@ -8,5 +8,6 @@ class Hospital:
         print("Location:", self.location)
 
 
-hospital = Hospital("Medilife Hospital", "Chennai")
-hospital.display_info()
+if __name__ == "__main__":
+    hospital = Hospital("Medilife Hospital", "Chennai")
+    hospital.display_info()

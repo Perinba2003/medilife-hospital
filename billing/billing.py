@@ -16,5 +16,6 @@ class Billing:
         print("Total Bill:", total)
 
 
-bill = Billing(101, 500, 800, 1000)
-bill.calculate_bill()
+if __name__ == "__main__":
+    bill = Billing(101, 500, 800, 1000)
+    bill.calculate_bill()

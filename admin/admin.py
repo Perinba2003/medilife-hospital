@@ -11,5 +11,6 @@ class Admin:
         print("Role:", self.role)
 
 
-admin = Admin(1, "hospital_admin", "System Administrator")
-admin.display_admin()
+if __name__ == "__main__":
+    admin = Admin(1, "hospital_admin", "System Administrator")
+    admin.display_admin()

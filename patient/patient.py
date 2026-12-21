@@ -13,5 +13,6 @@ class Patient:
         print("Disease:", self.disease)
 
 
-patient1 = Patient(101, "Arun", 25, "Fever")
-patient1.display_details()
+if __name__ == "__main__":
+    patient1 = Patient(101, "Arun", 25, "Fever")
+    patient1.display_details()

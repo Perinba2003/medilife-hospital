@@ -13,11 +13,11 @@ class Appointment:
         print("Appointment Date:", self.date)
 
 
-appointment = Appointment(
-    501,
-    "Arun",
-    "Dr. Kumar",
-    "20-12-2026"
-)
-
-appointment.display_appointment()
+if __name__ == "__main__":
+    appointment = Appointment(
+        501,
+        "Arun",
+        "Dr. Kumar",
+        "20-12-2026"
+    )
+    appointment.display_appointment()
