@@ -1,0 +1,22 @@
+# Git files
+.git/
+.github/
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Code coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Test files
+tests/
+
+# IDE files
+.vscode/
+
+# Environment files
+.env
