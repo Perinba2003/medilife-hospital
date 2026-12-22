@@ -1,0 +1,11 @@
+services:
+  medilife-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: perinbaraj03/medilife-hospital:v1
+
+    container_name: medilife-compose-container
+
+    restart: "no"
